@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Awesome Quiz Application</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+
+        .quiz-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        h1,
+        h2,
+        p {
+            color: #000000;
+        }
+
+        button {
+            background-color: #3400f0;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="quiz-container">
+        <div id="welcome-screen" class="screen active">
+            <h1>Awesome Quiz Application...!!</h1>
+            <button id="start-quiz-btn">Start Quiz</button>
+            <p>You have 15 seconds per question</p>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <div class="header">
+                <span id="question-index">1 of 5 Questions</span>
+                <span id="timer">Time Left: 15s</span>
+            </div>
+            <h2 id="question-text">What is 2 + 2 ?</h2>
+            <div class="options-container">
+                <button class="option-btn">4</button><br><br>
+                <button class="option-btn">5</button><br><br>
+                <button class="option-btn">3</button><br><br>
+                <button class="option-btn">6</button><br><br>
+            </div>
+            <h2 id="question-text">Where is RW4 ?</h2>
+            <div class="options-container">
+                <button class="option-btn">Jakatnaka</button><br><br>
+                <button class="option-btn">Mota Varachha</button><br><br>
+                <button class="option-btn">Katargaam</button><br><br>
+                <button class="option-btn">Velanja</button><br><br>
+            </div>
+            <h2 id="question-text">What is 3 * 4 ?</h2>
+            <div class="options-container">
+                <button class="option-btn">15</button><br><br>
+                <button class="option-btn">12</button><br><br>
+                <button class="option-btn">13</button><br><br>
+                <button class="option-btn">7</button><br><br>
+            </div>
+            <h2 id="question-text">Where is Red Fort situated ?</h2>
+            <div class="options-container">
+                <button class="option-btn">Agra</button><br><br>
+                <button class="option-btn">Delhi</button><br><br>
+                <button class="option-btn">Mumbai</button><br><br>
+                <button class="option-btn">Surat</button><br><br>
+            </div>
+            <h2 id="question-text">What is 10 - 4 ?</h2>
+            <div class="options-container">
+                <button class="option-btn">2</button><br><br>
+                <button class="option-btn">5</button><br><br>
+                <button class="option-btn">6</button><br><br>
+                <button class="option-btn">9</button><br><br>
+            </div>
+            <button id="next-btn" class="navigation-btn" disabled>Next Que</button>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <h2>Quiz Completed!</h2>
+            <p id="score-display">You scored </p>
+            <button id="restart-quiz-btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(screenToShow) {
+            welcomeScreen.classList.remove('active');
+            quizScreen.classList.remove('active');
+            resultScreen.classList.remove('active');
+            screenToShow.classList.add('active');
+        }
+        function startQuiz() {
+            showScreen(quizScreen);
+            currentQuestionIndex = 0;
+            score = 0;
+            quizStarted = true;
+            loadQuestion();
+        } 
+
+    </script>
+</body>
+
+</html>
